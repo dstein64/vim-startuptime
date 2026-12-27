@@ -702,8 +702,8 @@ function! startuptime#GotoFile() abort
         let l:part = substitute(l:arg, '\.', '/', 'g')
         for l:base in globpath(&runtimepath, '', 1, 1)
           let l:candidates = [
-                \   l:base .. 'lua/' .. l:part .. '.lua',
-                \   l:base .. 'lua/' .. l:part .. '/init.lua'
+                \   l:base . 'lua/' . l:part . '.lua',
+                \   l:base . 'lua/' . l:part . '/init.lua'
                 \ ]
           for l:candidate in l:candidates
             if filereadable(l:candidate)
@@ -1488,9 +1488,9 @@ function! startuptime#CompleteOptions(arglead, cmdline, cursorpos) abort
     " Don't proceed if there are spaces not preceded by backslash.
     if l:str !~# '\\\@<! '
       let l:str = substitute(l:str, '\\ ', ' ', 'g')
-      let l:matches = glob(l:str .. '*', v:true, v:true)
+      let l:matches = glob(l:str . '*', v:true, v:true)
       call map(l:matches, {_, x -> substitute(x, ' ', '\\ ', 'g')})
-      call map(l:matches, {_, x -> isdirectory(x) ? x .. s:pathsep : x})
+      call map(l:matches, {_, x -> isdirectory(x) ? x . s:pathsep : x})
       call extend(l:args, l:matches)
     endif
   endif
@@ -1500,7 +1500,7 @@ function! startuptime#CompleteOptions(arglead, cmdline, cursorpos) abort
     let l:lead = trim(substitute(a:cmdline, a:arglead . '$', '', ''), ' ', 2)
     if l:lead =~# '--tries$'
       for l:digit in range(10)
-        let l:candidate = a:arglead .. l:digit
+        let l:candidate = a:arglead . l:digit
         if str2nr(l:candidate) !=# 0
           call add(l:args, l:candidate)
         endif
