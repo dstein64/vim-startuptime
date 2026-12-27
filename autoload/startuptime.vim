@@ -1497,11 +1497,13 @@ function! startuptime#CompleteOptions(arglead, cmdline, cursorpos) abort
   " If we couldn't complete an --input-file argument, try the other
   " completions.
   if empty(l:args)
-    let l:lead = trim(substitute(a:cmdline, a:arglead . '$', '', ''), ' ', 2)
+    " Get the text before the argument being completed, without trailing
+    " whitespace.
+    let l:lead = substitute(l:cmdline[:-len(a:arglead) - 1], '\s*$', '', '')
     if l:lead =~# '--tries$'
       for l:digit in range(10)
         let l:candidate = a:arglead . l:digit
-        if str2nr(l:candidate) !=# 0
+        if l:candidate =~# '^[1-9]\d*$'
           call add(l:args, l:candidate)
         endif
       endfor
