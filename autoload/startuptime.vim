@@ -1479,12 +1479,10 @@ function! startuptime#CompleteOptions(arglead, cmdline, cursorpos) abort
   let l:args = []
   let l:cmdline = a:cmdline[:a:cursorpos - 1]
   " First try to complete --input-file argument, with handling for paths with
-  " spaces.
-  let l:idx = stridx(l:cmdline, '--input-file')
+  " spaces. Use the text following the last --input-file.
+  let l:idx = matchend(l:cmdline, '\C.*[^\\]\s--input-file\s\+')
   if l:idx !=# -1
-    let l:offset = len('--input-file')
-    let l:str = l:cmdline[l:idx + l:offset:]
-    let l:str = substitute(l:str, '^ *', '', '')
+    let l:str = l:cmdline[l:idx:]
     " Don't proceed if there are spaces not preceded by backslash.
     if l:str !~# '\\\@<! '
       let l:str = substitute(l:str, '\\ ', ' ', 'g')
