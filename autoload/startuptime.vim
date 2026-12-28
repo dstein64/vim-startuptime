@@ -1498,14 +1498,14 @@ function! startuptime#CompleteOptions(arglead, cmdline, cursorpos) abort
     " Get the text before the argument being completed, without trailing
     " whitespace.
     let l:lead = substitute(l:cmdline[:-len(a:arglead) - 1], '\s*$', '', '')
-    if l:lead =~# '--tries$'
+    if l:lead =~# '[^\\]\s--tries$'
       for l:digit in range(10)
         let l:candidate = a:arglead . l:digit
         if l:candidate =~# '^[1-9]\d*$'
           call add(l:args, l:candidate)
         endif
       endfor
-    elseif l:lead =~# '--input-file$'
+    elseif l:lead =~# '[^\\]\s--input-file$'
       " The handling above didn't have any completion. An argument is
       " necessary for --input-file, so don't give the completions for other
       " options.
