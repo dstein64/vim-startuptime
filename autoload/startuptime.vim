@@ -1487,8 +1487,8 @@ function! startuptime#CompleteOptions(arglead, cmdline, cursorpos) abort
     if l:str !~# '\\\@<! '
       let l:str = substitute(l:str, '\\ ', ' ', 'g')
       let l:matches = glob(l:str . '*', v:true, v:true)
-      call map(l:matches, {_, x -> substitute(x, ' ', '\\ ', 'g')})
       call map(l:matches, {_, x -> isdirectory(x) ? x . s:pathsep : x})
+      call map(l:matches, {_, x -> substitute(x, ' ', '\\ ', 'g')})
       call extend(l:args, l:matches)
     endif
   endif
